@@ -1,0 +1,25 @@
+/* Ordem das camadas em cascata: quem vem depois vence, independente da
+   especificidade do seletor. Isso mantém as utilidades sempre no topo sem
+   precisar de !important. */
+@layer reset, base, layout, components, utilities;
+
+@import './theme.css';
+@import './reset.css';
+@import './base.css';
+@import './layout.css';
+@import './components.css';
+@import './utilities.css';
+
+/* Fora de qualquer camada, de propósito.
+   Regras sem camada vencem regras em camada, independentemente da
+   especificidade. Como este site também é embutido em páginas que trazem o
+   próprio `body { font: ...; background: ... }` — o preview publicado, por
+   exemplo —, deixar estas declarações em `@layer base` faria o corpo do texto
+   perder a Raleway e o fundo da marca para o reset do host. */
+body {
+  font-family: var(--font-body);
+  font-size: var(--step-0);
+  font-weight: 400;
+  color: var(--ink-900);
+  background-color: var(--white);
+}

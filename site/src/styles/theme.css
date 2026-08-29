@@ -1,0 +1,98 @@
+/* ============================================================================
+   IDENTIDADE VISUAL — único ponto de troca
+   ----------------------------------------------------------------------------
+   Extraída dos moodboards "CLEAN GIRL" e "BrandColors" enviados pela cliente,
+   unificando os dois sistemas: o bege dos boards BrandColors assume o papel de
+   cor de ação, e o verde-acinzentado do board Clean Girl entra como secundária
+   de superfície.
+
+   ATENÇÃO AO CONTRASTE: bege e sage são cores claras. Sobre elas o texto é
+   SEMPRE --ink-900, nunca branco.
+       #CCBBA1 + branco   = 1,89:1  ✗ reprovado
+       #CCBBA1 + #3D3730  = 6,21:1  ✓ WCAG AA
+       #B1B1AB + #3D3730  = 5,45:1  ✓ WCAG AA
+       #FFFFFF + #3D3730  = 11,7:1  ✓ WCAG AAA
+   ========================================================================== */
+
+:root {
+  /* --- Marca ------------------------------------------------------------- */
+  --sand-600: #a89477; /* bege escurecido — hover de botão, ícones sobre claro */
+  --sand-400: #ccbba1; /* bege da marca — CTAs, destaques                     */
+  --sand-200: #e3d9c9; /* bege claro — fundos suaves, bordas                  */
+  --sand-100: #f2ece3; /* bege lavado — faixas de seção                       */
+
+  --sage-500: #9a9a93; /* sage escurecido — ícones, detalhes                  */
+  --sage-400: #b1b1ab; /* sage da marca — seções, bordas                      */
+  --sage-100: #e8e8e5; /* sage lavado — divisores                             */
+
+  /* --- Neutros ----------------------------------------------------------- */
+  /* Os três tons de texto foram escolhidos para passar em WCAG AA sobre TODAS
+     as superfícies do site — o bege --sand-100 (#f2ece3) é a mais exigente:
+       --ink-900 sobre #f2ece3 = 9,99:1     sobre branco = 11,7:1
+       --ink-600 sobre #f2ece3 = 6,29:1     sobre branco =  7,38:1
+       --ink-400 sobre #f2ece3 = 4,61:1     sobre branco =  5,42:1
+     Nenhum deles pode ser clareado sem reprovar o rótulo em caixa alta. */
+  --ink-900: #3d3730; /* texto principal, marrom quente                       */
+  --ink-600: #5c5549; /* texto secundário                                     */
+  --ink-400: #72695a; /* texto de apoio, legendas, rótulos                    */
+  --surface: #f5f5f5;
+  --white: #ffffff;
+
+  /* --- Tipografia -------------------------------------------------------- */
+  --font-display: 'Noto Serif Display', Georgia, 'Times New Roman', serif;
+  --font-body: 'Raleway', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  /* Substituta gratuita da Sloop Script Pro (comercial). Ao adquirir a licença
+     web da original, basta trocar esta linha. */
+  --font-accent: 'Pinyon Script', 'Apple Chancery', cursive;
+
+  /* Escala tipográfica fluida: cresce entre 360px e 1280px de viewport. */
+  --step--1: clamp(0.83rem, 0.79rem + 0.17vw, 0.92rem);
+  --step-0: clamp(1rem, 0.95rem + 0.22vw, 1.125rem);
+  --step-1: clamp(1.2rem, 1.11rem + 0.39vw, 1.44rem);
+  --step-2: clamp(1.44rem, 1.29rem + 0.65vw, 1.85rem);
+  --step-3: clamp(1.73rem, 1.49rem + 1.04vw, 2.36rem);
+  --step-4: clamp(2.07rem, 1.71rem + 1.6vw, 3.03rem);
+  --step-5: clamp(2.49rem, 1.94rem + 2.4vw, 3.88rem);
+
+  --tracking-wide: 0.18em; /* usado nos rótulos em caixa alta */
+
+  /* --- Espaçamento ------------------------------------------------------- */
+  --space-3xs: 0.25rem;
+  --space-2xs: 0.5rem;
+  --space-xs: 0.75rem;
+  --space-s: 1rem;
+  --space-m: 1.5rem;
+  --space-l: 2.25rem;
+  --space-xl: 3.5rem;
+  --space-2xl: clamp(4rem, 3rem + 4vw, 7rem);
+  --space-3xl: clamp(5.5rem, 4rem + 6vw, 10rem);
+
+  /* --- Forma ------------------------------------------------------------- */
+  /* Os moodboards são cheios de arcos e curvas suaves: a linguagem de layout
+     usa raios generosos e o "arco" como moldura de imagem. */
+  --radius-s: 6px;
+  --radius-m: 14px;
+  --radius-l: 28px;
+  --radius-pill: 999px;
+  --radius-arch: 50% 50% var(--radius-m) var(--radius-m) / 32% 32% var(--radius-m) var(--radius-m);
+
+  --border-hairline: 1px solid color-mix(in srgb, var(--sage-400) 45%, transparent);
+
+  --shadow-s: 0 1px 2px rgb(61 55 48 / 0.05), 0 4px 12px rgb(61 55 48 / 0.04);
+  --shadow-m: 0 2px 4px rgb(61 55 48 / 0.05), 0 12px 32px rgb(61 55 48 / 0.07);
+
+  /* --- Layout ------------------------------------------------------------ */
+  --measure: 68ch; /* largura máxima confortável de leitura */
+  --container: 1180px;
+  --container-narrow: 780px;
+  --gutter: clamp(1.25rem, 0.6rem + 2.8vw, 3rem);
+  --header-h: 72px;
+
+  /* --- Movimento --------------------------------------------------------- */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 160ms;
+  --dur-base: 280ms;
+  --dur-slow: 620ms;
+
+  color-scheme: light;
+}
