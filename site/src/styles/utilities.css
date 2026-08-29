@@ -1,0 +1,63 @@
+@layer utilities {
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  /* Link de pulo para o conteúdo — primeiro elemento focável da página. */
+  .skip-link {
+    position: absolute;
+    top: var(--space-2xs);
+    left: var(--space-2xs);
+    z-index: 999;
+    padding: var(--space-2xs) var(--space-s);
+    background: var(--ink-900);
+    color: var(--white);
+    border-radius: var(--radius-s);
+    transform: translateY(-200%);
+    transition: transform var(--dur-fast) var(--ease-out);
+  }
+
+  .skip-link:focus {
+    transform: translateY(0);
+  }
+
+  .text-center {
+    text-align: center;
+  }
+
+  .flow-tight p {
+    max-width: none;
+  }
+
+  /* Revelação suave ao entrar na viewport.
+     O hook useReveal marca [data-revealed] via IntersectionObserver, e o
+     atributo permanece — uma vez revelado, o bloco não volta a sumir.
+     Ver src/hooks/useReveal.ts */
+  .reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition:
+      opacity var(--dur-slow) var(--ease-out),
+      transform var(--dur-slow) var(--ease-out);
+  }
+
+  .reveal[data-revealed='true'] {
+    opacity: 1;
+    transform: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reveal {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
